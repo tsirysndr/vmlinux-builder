@@ -460,7 +460,7 @@ pub fn kernel_config() -> KernelConfig {
             comment(""),
             option("SMP", ConfigValue::Yes),
             option("X86_X2APIC", ConfigValue::Yes),
-            option("X86_MPPARSE", ConfigValue::No),
+            option("X86_MPPARSE", ConfigValue::Yes),
             option("GOLDFISH", ConfigValue::No),
             option("X86_CPU_RESCTRL", ConfigValue::No),
             option("X86_EXTENDED_PLATFORM", ConfigValue::No),
