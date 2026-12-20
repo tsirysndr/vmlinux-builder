@@ -89,13 +89,24 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: fluentci-io/setup-fluentci@next
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.13.1
       - name: Set up PureScript and Spago
-        shell: bash
-        run: >-
-          fluentci run setup-purescript setup --version 0.15.16
-          --node-version 24.13.1 --spago-version 1.0.5
-          | node "$GITHUB_WORKSPACE/.fluentci/github-env.mjs"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$(uname -m)" in
+            x86_64) archive=linux64.tar.gz; digest=44da9efb8a4e14519e8fd5350acc377a4b981e42351a78c53e9f84045bf38e22 ;;
+            aarch64) archive=linux-arm64.tar.gz; digest=b8d153c5c6e0d8c9618a90824eb342b5818e14a92b0b6cdff753d9b353a927f3 ;;
+            *) exit 1 ;;
+          esac
+          cd "$RUNNER_TEMP"
+          gh release download v0.15.16 --repo purescript/purescript --pattern "$archive"
+          echo "$digest  $archive" | sha256sum --check
+          tar -xzf "$archive" purescript/purs
+          echo "$RUNNER_TEMP/purescript" >> "$GITHUB_PATH"
+          npm install --global spago@1.0.5
       - name: Build vmlinux-builder
         working-directory: purescript
         run: spago build
