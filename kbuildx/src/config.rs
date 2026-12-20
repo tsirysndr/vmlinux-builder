@@ -2860,7 +2860,7 @@ pub fn kernel_config() -> KernelConfig {
             option("XFS_WARN", ConfigValue::No),
             option("XFS_DEBUG", ConfigValue::No),
             option("GFS2_FS", ConfigValue::No),
-            option("BTRFS_FS", ConfigValue::No),
+            option("BTRFS_FS", ConfigValue::Yes),
             option("NILFS2_FS", ConfigValue::No),
             option("F2FS_FS", ConfigValue::No),
             option("FS_POSIX_ACL", ConfigValue::Yes),

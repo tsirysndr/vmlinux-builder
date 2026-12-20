@@ -186,6 +186,9 @@ jobs:
           else
             $BUILDER "$TAG" "${EXTRA_ARGS[@]}"
           fi
+          if [[ -z "$MERGE_CONFIG" && -z "$DEFCONFIG" && -z "$REPO" ]]; then
+            grep -Fx 'CONFIG_BTRFS_FS=y' linux-stable/.config
+          fi
           sha256sum linux-stable/vmlinux-${{ env.VERSION }}.${{ env.CPU_ARCH }} > linux-stable/vmlinux-${{ env.VERSION }}.${{ env.CPU_ARCH }}.sha256
 
       - name: Upload artifact
